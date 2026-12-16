@@ -103,11 +103,11 @@ merah apabila seluruh bagiannya berhasil dihancurkan.
 
 | Nama Aset | Kegunaan | URL Sumber |
 |---|---|---|
-| ship-player.png | Kapal pemain | Isi URL |
-| nuclear-explosion.png | Efek HIT | Isi URL |
-| splash.png | Efek MISS | Isi URL |
-| sea.png | Background lautan | Isi URL |
-| wave.png | Dekorasi judul | Isi URL |
+| ship-player.png | Kapal pemain | https://www.flaticon.com/free-icon/ship_2701806?term=ship&related_id=2701806&k=1797315143790&sign-up=google |
+| nuclear-explosion.png | Efek HIT | https://www.flaticon.com/free-icon/nuclear-explosion_9001120?term=explosion&page=3&position=40&origin=search&related_id=9001120 |
+| splash.png | Efek MISS | https://www.flaticon.com/free-icon/splash_4534924?term=splash&page=1&position=8&origin=search&related_id=4534924 |
+| sea.png |
+| wave.png | Dekorasi judul | https://www.flaticon.com/free-icon/wave_16866543?term=splash&page=1&position=26&origin=search&related_id=16866543|
 | seashell.png | Dekorasi status armada | Isi URL |
 | drops.png | Ikon statistik MISS | Isi URL |
 
