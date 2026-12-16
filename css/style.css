@@ -1,0 +1,415 @@
+/* ========================================
+   1. PENGATURAN DASAR
+======================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: sans-serif;
+    background: linear-gradient(180deg, #081b33, #123e5c, #0f172a);
+    color: #f8fafc;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+
+/* ========================================
+   2. JUDUL DAN INDIKATOR GILIRAN
+======================================== */
+
+.game-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.game-header h1 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    color: #bae6fd;
+    letter-spacing: 2px;
+    text-shadow: 0 0 15px #38bdf8;
+}
+
+/* Dekorasi ombak */
+
+.game-header h1::before,
+.game-header h1::after {
+    content: "";
+    display: inline-block;
+    width: 45px;
+    height: 45px;
+    background: url('../assets/images/wave.png') center / contain no-repeat;
+    flex-shrink: 0;
+}
+
+.game-header h1::after {
+    transform: scaleX(-1);
+}
+
+.status-badge {
+    display: inline-block;
+    background: #0284c7;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-top: 8px;
+    font-weight: bold;
+}
+
+
+/* ========================================
+   3. PANEL DAN PAPAN PERMAINAN
+======================================== */
+
+.arena-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 32px;
+    margin-bottom: 24px;
+}
+
+.board-panel,
+.stats-panel,
+.fleet-panel,
+.log-wrapper {
+    background: rgba(15, 35, 56, 0.9);
+    border: 1px solid #38bdf8;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+.board-panel {
+    padding: 16px;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.panel-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.panel-top span {
+    white-space: nowrap;
+}
+
+/* Matriks lautan 8 x 8 */
+
+.ocean-grid {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 44px));
+    grid-template-rows: repeat(8, auto);
+    gap: 4px;
+    background: #0c4a6e url('../assets/images/sea.png') center / 100% 100% no-repeat;
+    padding: 6px;
+    border-radius: 8px;
+}
+
+/* Petak permainan */
+
+.cell {
+    aspect-ratio: 1 / 1;
+    min-width: 0;
+    background: rgba(14, 116, 144, 0.45);
+    border: 1px solid rgba(186, 230, 253, 0.3);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.2s, box-shadow 0.2s;
+}
+
+#board-bot .cell {
+    cursor: pointer;
+}
+
+#board-bot .cell:not(.cell-hit):not(.cell-miss):hover {
+    background: #7dd3fc;
+    box-shadow: 0 0 10px #38bdf8;
+}
+
+/* Gambar kapal dan efek serangan */
+
+.cell img {
+    width: 90%;
+    height: 90%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+/* Tembakan berhasil */
+
+.cell-hit {
+    background: #dc2626 !important;
+}
+
+/* Tembakan meleset */
+
+.cell-miss {
+    background: #334155 !important;
+}
+
+/* Petak yang sudah ditembak */
+
+#board-bot .cell-hit,
+#board-bot .cell-miss {
+    cursor: default;
+}
+
+
+/* ========================================
+   4. LAB CHALLENGE
+   STATISTIK DAN STATUS KAPAL
+======================================== */
+
+.challenge-panel {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto 24px;
+}
+
+.stats-panel,
+.fleet-panel {
+    padding: 20px;
+    flex: 1 1 260px;
+    min-width: 0;
+}
+
+.stats-panel h3,
+.fleet-panel h3 {
+    color: #38bdf8;
+    margin-bottom: 16px;
+}
+
+/* Dekorasi kerang pada panel armada */
+
+.fleet-panel h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.fleet-panel h3::before {
+    content: "";
+    display: inline-block;
+    width: 35px;
+    height: 35px;
+    background: url('../assets/images/seashell.png') center / contain no-repeat;
+    flex-shrink: 0;
+}
+
+/* Panel statistik akurasi */
+
+.stats-panel p {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #334155;
+}
+
+/* Ikon tetesan air pada statistik MISS */
+
+.stats-panel p:nth-of-type(3) {
+    background: url('../assets/images/drops.png') left center / 22px 22px no-repeat;
+    padding-left: 32px;
+}
+
+.stats-panel span {
+    font-weight: bold;
+}
+
+#accuracy {
+    color: #10b981;
+}
+
+/* Daftar kapal musuh */
+
+#enemy-fleet {
+    list-style: none;
+}
+
+#enemy-fleet li {
+    background: #0f172a;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    border-left: 4px solid #10b981;
+    transition: 0.3s;
+}
+
+/* Status kapal berhasil ditenggelamkan */
+
+#enemy-fleet li.sunk {
+    text-decoration: line-through;
+    color: #f87171;
+    border-left-color: #ef4444;
+    opacity: 0.65;
+}
+
+
+/* ========================================
+   5. KONTROL DAN LOG PERTEMPURAN
+======================================== */
+
+.control-section {
+    max-width: 780px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #38bdf8, #0284c7);
+    color: #0f172a;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px #38bdf8;
+}
+
+.log-wrapper {
+    margin-top: 16px;
+    padding: 14px;
+    text-align: left;
+}
+
+#battle-log {
+    list-style: none;
+    max-height: 140px;
+    overflow-y: auto;
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+#battle-log li {
+    padding: 4px 0;
+    border-bottom: 1px solid #334155;
+}
+
+
+/* ========================================
+   6. CUSTOM MODAL
+======================================== */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.78);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.modal-card {
+    background: #1e293b;
+    padding: 28px;
+    border-radius: 12px;
+    text-align: center;
+    max-width: 400px;
+    width: 100%;
+    border: 1px solid #38bdf8;
+}
+
+.modal-card p {
+    margin: 12px 0 20px 0;
+    color: #cbd5e1;
+}
+
+
+/* ========================================
+   7. ANIMASI EFEK SERANGAN
+======================================== */
+
+.attack-effect {
+    animation: attackPop 0.4s ease-out;
+}
+
+@keyframes attackPop {
+
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    60% {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+
+/* ========================================
+   8. RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .arena-container {
+        gap: 16px;
+    }
+
+    .board-panel {
+        padding: 10px;
+    }
+
+    .panel-top h2 {
+        font-size: 16px;
+    }
+
+    .panel-top span {
+        font-size: 12px;
+    }
+
+    .ocean-grid {
+        grid-template-columns: repeat(8, minmax(0, 32px));
+    }
+
+    .game-header h1 {
+        font-size: 20px;
+        gap: 8px;
+        letter-spacing: 1px;
+    }
+
+    .game-header h1::before,
+    .game-header h1::after {
+        width: 28px;
+        height: 28px;
+    }
+}
